@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.DashboardController">
+   <children>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #03587b;">
+         <children>
+            <ImageView fitHeight="45.0" fitWidth="196.0" layoutX="14.0" layoutY="33.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/thuvien.jpg" />
+               </image>
+            </ImageView>
+            <Button layoutX="14.0" layoutY="102.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="163.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; -fx-alignment: BASELINE_LEFT; -fx-cursor: hand; -fx-font-size: 14px; -fx-background-radius: 10; -fx-background-color: #34495e;" text="📚 Quản Lý Sách" />
+            <Button fx:id="btnMenuDocGia" layoutX="12.0" layoutY="168.0" mnemonicParsing="false" onAction="#hienThiDocGia" prefHeight="35.0" prefWidth="163.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; -fx-alignment: BASELINE_LEFT; -fx-cursor: hand; -fx-font-size: 14px; -fx-background-radius: 10; -fx-background-color: #34495e;" text="👥 Quản Lý Độc Giả" />
+            <Button layoutX="11.0" layoutY="241.0" mnemonicParsing="false" onAction="#hienThiMuonTra" prefHeight="35.0" prefWidth="163.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; -fx-alignment: BASELINE_LEFT; -fx-cursor: hand; -fx-font-size: 14px; -fx-background-radius: 10; -fx-background-color: #34495e;" text="🔄 Mượn Trả Sách" />
+            <Button layoutX="39.0" layoutY="536.0" mnemonicParsing="false" onAction="#dangXuat" prefHeight="35.0" prefWidth="107.0" style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-weight: bold;" text="🚪 Đăng Xuất" />
+         </children>
+      </AnchorPane>
+      <AnchorPane prefHeight="600.0" prefWidth="605.0">
+         <children>
+            <Label layoutX="25.0" layoutY="25.0" prefHeight="35.0" prefWidth="253.0" style="-fx-font-weight: bold;" text="QUẢN LÝ KHO SÁCH">
+               <font>
+                  <Font size="22.0" />
+               </font>
+            </Label>
+            <TextField fx:id="txtTimKiem" layoutX="25.0" layoutY="83.0" prefHeight="25.0" prefWidth="350.0" promptText="Tìm kiếm sách...." />
+            <Button fx:id="btnTim" layoutX="391.0" layoutY="83.0" mnemonicParsing="false" onAction="#timKiemSach" style="-fx-background-color: #3498db; -fx-text-fill: white;" text="🔍 Tìm" />
+            <TableView fx:id="tableSach" layoutX="23.0" layoutY="124.0" prefHeight="403.0" prefWidth="555.0">
+              <columns>
+                  <TableColumn fx:id="colMaSach" prefWidth="143.33328247070312" text="Mã sách" />
+                <TableColumn fx:id="colTenSach" prefWidth="143.3333625793457" text="Tên sách" />
+                  <TableColumn fx:id="colTacGia" prefWidth="132.6666717529297" text="Tác giả" />
+                <TableColumn fx:id="colNamXB" prefWidth="134.00002098083496" text="Năm xuất bản" />
+              </columns>
+            </TableView>
+            <Button fx:id="btnSua" layoutX="454.0" layoutY="566.0" mnemonicParsing="false" onAction="#suaSach" prefHeight="25.0" prefWidth="78.0" style="-fx-background-color: #f39c12; -fx-text-fill: white;" text="✏ Sửa" />
+            <Button fx:id="btnXoa" layoutX="537.0" layoutY="549.0" mnemonicParsing="false" onAction="#xoaSach" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="❌ Xóa" />
+            <Button fx:id="btnThem" layoutX="454.0" layoutY="533.0" mnemonicParsing="false" onAction="#themSach" style="-fx-background-color: #27ae60; -fx-text-fill: white;" text="+Thêm mới" />
+            <TextField fx:id="txtTenSach" layoutX="32.0" layoutY="566.0" prefHeight="25.0" prefWidth="129.0" promptText="Nhập tên sách" />
+            <TextField fx:id="txtTacGia" layoutX="189.0" layoutY="566.0" prefHeight="25.0" prefWidth="129.0" promptText="Nhập tác giả" />
+            <Label layoutX="32.0" layoutY="545.0" text="Tên sách:" />
+            <Label layoutX="189.0" layoutY="545.0" text="Tác giả:" />
+            <Label layoutX="337.0" layoutY="546.0" text="Năm xuất bản:" />
+            <TextField fx:id="txtNamXB" layoutX="337.0" layoutY="566.0" prefHeight="17.0" prefWidth="91.0" promptText="Nhập năm" />
+         </children></AnchorPane>
+   </children>
+</HBox>
