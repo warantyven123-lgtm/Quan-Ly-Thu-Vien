@@ -30,19 +30,15 @@ public class MuonTraController implements Initializable {
     @FXML private TextField txtMaSach;
     @FXML private DatePicker dpNgayMuon;
     @FXML private TextField txtTimKiem;
-
+    @FXML private TableColumn<Borrow, java.sql.Date> colNgayHenTra;
     @FXML private TableView<Borrow> tableMuonTra;
     @FXML private TableColumn<Borrow, Integer> colMaPhieu;
     @FXML private TableColumn<Borrow, String> colTenDG;
     @FXML private TableColumn<Borrow, String> colTenSach;
     @FXML private TableColumn<Borrow, Date> colNgayMuon;
-
-
     @FXML private Button btnMuon;
     @FXML private Button btnTra;
     @FXML private Button btnGiaHan;
-
-
     @FXML private Button btnMenuDocGia;
 
 
@@ -58,7 +54,7 @@ public class MuonTraController implements Initializable {
         colTenDG.setCellValueFactory(new PropertyValueFactory<>("tenDocGia"));
         colTenSach.setCellValueFactory(new PropertyValueFactory<>("tenSach"));
         colNgayMuon.setCellValueFactory(new PropertyValueFactory<>("ngayMuon"));
-
+        colNgayHenTra.setCellValueFactory(new PropertyValueFactory<>("ngayHenTra"));
         dpNgayMuon.setValue(LocalDate.now());
         loadTableData();
     }

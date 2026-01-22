@@ -11,7 +11,6 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -25,7 +24,7 @@ public class LoginController {
     @FXML
     private PasswordField txtPassword;
 
-    // --- XỬ LÝ ĐĂNG NHẬP ---
+
     @FXML
     void handleLogin(ActionEvent event) {
         String user = txtUsername.getText();
@@ -36,11 +35,10 @@ public class LoginController {
             return;
         }
 
-        // GỌI HÀM LẤY QUYỀN TỪ DATABASE (Thay vì chỉ kiểm tra đúng sai)
+
         String currentRole = getRoleFromDatabase(user, pass);
 
-        if (currentRole != null) { // Khác null nghĩa là đăng nhập thành công
-            // Lưu session người dùng với QUYỀN THẬT
+        if (currentRole != null) {
             try {
                 Model.AccountManager.setInfo(user, currentRole);
                 System.out.println("Đăng nhập thành công! Xin chào " + currentRole + ": " + user);
@@ -55,7 +53,7 @@ public class LoginController {
         }
     }
 
-    // --- CHUYỂN SANG ĐĂNG KÝ ---
+
     @FXML
     void navToSignup(ActionEvent event) {
         chuyenManHinh(event, "/View/SignUp.fxml", "Đăng Ký Tài Khoản");
@@ -66,14 +64,13 @@ public class LoginController {
         navToSignup(event);
     }
 
-    // --- CHUYỂN SANG QUÊN MẬT KHẨU ---
+
     @FXML
     void chuyenQuenMatKhau(ActionEvent event) {
         chuyenManHinh(event, "/View/ForgotPass.fxml", "Khôi phục mật khẩu");
     }
 
-    // --- LOGIC LẤY QUYỀN TỪ DATABASE (MỚI) ---
-    // Hàm này trả về String (Tên quyền) nếu đúng, trả về null nếu sai
+
     private String getRoleFromDatabase(String username, String password) {
         Connection conn = DatabaseConnection.getConnection();
         if (conn == null) return null;
@@ -88,12 +85,11 @@ public class LoginController {
             pst.setString(2, matKhauMaHoa);
 
             ResultSet rs = pst.executeQuery();
-
             if (rs.next()) {
 
                 String role = rs.getString("Quyen");
                 conn.close();
-                return role; // Trả về quyền tìm được
+                return role;
             }
         } catch (Exception e) {
             e.printStackTrace();

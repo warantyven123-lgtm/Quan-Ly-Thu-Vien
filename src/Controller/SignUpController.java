@@ -28,7 +28,7 @@ public class SignUpController {
         String user = txtUserSU.getText();
         String pass = txtPassSU.getText();
         String confirm = txtPassConfirm.getText();
-        String email = txtEmailSU.getText(); // Nếu để trống, giá trị này là ""
+        String email = txtEmailSU.getText(); 
         String phone = txtPhoneSU.getText();
 
 

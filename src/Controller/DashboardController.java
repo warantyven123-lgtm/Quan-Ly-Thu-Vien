@@ -28,16 +28,13 @@ public class DashboardController implements Initializable {
     @FXML private TableColumn<Book, String> colTenSach;
     @FXML private TableColumn<Book, String> colTacGia;
     @FXML private TableColumn<Book, Integer> colNamXB;
-
     @FXML private TextField txtTenSach;
     @FXML private TextField txtTacGia;
     @FXML private TextField txtNamXB;
     @FXML private TextField txtTimKiem;
-
     @FXML private Button btnThem;
     @FXML private Button btnSua;
     @FXML private Button btnXoa;
-
     @FXML private Button btnMenuDocGia;
 
     private ObservableList<Book> bookList;
@@ -184,6 +181,7 @@ public class DashboardController implements Initializable {
     @FXML
     public void suaSach() {
         Book selectedBook = tableSach.getSelectionModel().getSelectedItem();
+
         if (selectedBook == null) { thongBao("Lỗi", "Vui lòng chọn sách cần sửa!"); return; }
         if(kiemTraNhap()) return;
 

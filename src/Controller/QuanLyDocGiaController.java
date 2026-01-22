@@ -27,22 +27,33 @@ import java.util.ResourceBundle;
 public class QuanLyDocGiaController implements Initializable {
 
 
-    @FXML private TextField txtTen;
-    @FXML private TextField txtSDT;
-    @FXML private DatePicker dpNgaySinh;
-    @FXML private TextField txtTimKiem;
+    @FXML
+    private TextField txtTen;
+    @FXML
+    private TextField txtSDT;
+    @FXML
+    private DatePicker dpNgaySinh;
+    @FXML
+    private TextField txtTimKiem;
 
-    @FXML private TableView<DocGia> tableDocGia;
-    @FXML private TableColumn<DocGia, Integer> colMa;
-    @FXML private TableColumn<DocGia, String> colTen;
-    @FXML private TableColumn<DocGia, String> colSDT;
-    @FXML private TableColumn<DocGia, Date> colNgaySinh;
+    @FXML
+    private TableView<DocGia> tableDocGia;
+    @FXML
+    private TableColumn<DocGia, Integer> colMa;
+    @FXML
+    private TableColumn<DocGia, String> colTen;
+    @FXML
+    private TableColumn<DocGia, String> colSDT;
+    @FXML
+    private TableColumn<DocGia, Date> colNgaySinh;
 
 
-
-    @FXML private Button btnThem;
-    @FXML private Button btnSua;
-    @FXML private Button btnXoa;
+    @FXML
+    private Button btnThem;
+    @FXML
+    private Button btnSua;
+    @FXML
+    private Button btnXoa;
 
 
     private ObservableList<DocGia> listDocGia;
@@ -52,7 +63,6 @@ public class QuanLyDocGiaController implements Initializable {
 
 
         checkRoleAndDisableButtons();
-
 
 
         colMa.setCellValueFactory(new PropertyValueFactory<>("maDocGia"));
@@ -248,14 +258,25 @@ public class QuanLyDocGiaController implements Initializable {
         return false;
     }
 
-    @FXML public void hienThiSach(ActionEvent event) { chuyenManHinh(event, "/View/Dashboard.fxml"); }
-    @FXML public void hienThiMuonTra(ActionEvent event) { chuyenManHinh(event, "/View/MuonTra.fxml"); }
-    @FXML public void dangXuat(ActionEvent event) { chuyenManHinh(event, "/View/Login.fxml"); }
+    @FXML
+    public void hienThiSach(ActionEvent event) {
+        chuyenManHinh(event, "/View/Dashboard.fxml");
+    }
+
+    @FXML
+    public void hienThiMuonTra(ActionEvent event) {
+        chuyenManHinh(event, "/View/MuonTra.fxml");
+    }
+
+    @FXML
+    public void dangXuat(ActionEvent event) {
+        chuyenManHinh(event, "/View/Login.fxml");
+    }
 
     private void chuyenManHinh(ActionEvent event, String path) {
         try {
             Parent root = FXMLLoader.load(getClass().getResource(path));
-            Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.centerOnScreen();
             stage.show();

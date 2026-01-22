@@ -11,7 +11,6 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -30,8 +29,8 @@ public class ForgotPassController {
         String newPass = txtNewPass.getText();
 
         if (user.isEmpty() || phone.isEmpty() || newPass.isEmpty()) {
-            thongBao("Cảnh báo", "Vui lòng nhập đủ thông tin!", Alert.AlertType.WARNING);
-            return;
+            thongBao("Cảnh báo", "Vui lòng nhập đầy đủ thông tin!", Alert.AlertType.WARNING);
+                    return;
         }
 
         if (kiemTraThongTin(user, phone)) {
